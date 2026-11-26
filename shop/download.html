@@ -177,9 +177,9 @@
 
   async function initDownload() {
     // Extrahuj token z URL
-    const token = window.location.pathname.split('/').pop();
-    
-    if (!token || !token.startsWith('dl_')) {
+    const token = window.MapShopDownloadMgr.getTokenFromUrl();
+
+    if (!token) {
       showError('Invalid Link', 'The download link is invalid or expired.');
       return;
     }
@@ -232,8 +232,8 @@
           <span class="info-value">${escapeHtml(result.productTitle)}</span>
         </div>
         <div class="info-row">
-          <span class="info-label">Downloads Remaining:</span>
-          <span class="info-value">${usesRemaining}/${result.maxDownloads}</span>
+          <span class="info-label">Valid for:</span>
+          <span class="info-value">7 days, unlimited downloads</span>
         </div>
         <div class="info-row">
           <span class="info-label">Expires:</span>
@@ -248,7 +248,7 @@
       </div>
       
       <div class="success-box" style="margin-top: 15px;">
-        Your download is secure and limited to ${result.maxDownloads} attempts.
+        Your download link is signed and verified by our server.
       </div>
     `;
 
