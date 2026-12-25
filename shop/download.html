@@ -169,10 +169,11 @@
 
 <script>
   // Načti download manager
-  const scriptPath = new URL('../assets/js/download-manager.js', window.location).href;
+  const scriptPath = new URL('./assets/js/download-manager.js', window.location).href;
   const script = document.createElement('script');
   script.src = scriptPath;
   script.onload = initDownload;
+  script.onerror = () => showError('Download Unavailable', 'The download service could not load. Please contact us on Discord.');
   document.head.appendChild(script);
 
   async function initDownload() {
@@ -184,14 +185,11 @@
       return;
     }
 
-    // Dej serveru čas na inicializaci
-    await new Promise(resolve => setTimeout(resolve, 500));
-
     // Ověř token
     const result = window.MapShopDownloadMgr.validateAndUseToken(token);
 
     if (!result) {
-      showError('Access Denied', 'The link is invalid, expired, or you have exceeded the download limit. Contact us on Discord.');
+      showError('Access Denied', 'The link is invalid or expired. Contact us on Discord.');
       return;
     }
 
@@ -207,13 +205,12 @@
         'If the problem persists, contact us via Discord.' +
       '</div>' +
       '<div class="button-group">' +
-        '<a href="../index.html" class="btn btn-secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">← Back to Shop</a>' +
+        '<a href="./index.html" class="btn btn-secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">← Back to Shop</a>' +
       '</div>';
   }
 
   function showSuccess(result) {
     const timeRemaining = getTimeRemaining(result.expiresAt);
-    const usesRemaining = result.maxDownloads - result.accessCount;
 
     document.getElementById('status-icon').innerHTML = '✓';
     document.getElementById('status-icon').style.animation = 'none';
@@ -243,12 +240,11 @@
       
       <div class="button-group" style="margin-top: 20px;">
         <button class="btn btn-primary" id="btn-download">📥 Download Now</button>
-        <a href="../index.html" class="btn btn-secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">← Back</a>
-      </button>
+        <a href="./index.html" class="btn btn-secondary" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">← Back</a>
       </div>
       
       <div class="success-box" style="margin-top: 15px;">
-        Your download link is signed and verified by our server.
+        Our server will verify your download link when you click Download Now.
       </div>
     `;
 
